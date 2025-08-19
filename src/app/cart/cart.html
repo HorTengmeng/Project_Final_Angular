@@ -1,0 +1,56 @@
+<div class="container my-5">
+  <h3 class="mb-4">Your Cart</h3>
+
+  <div class="card p-3 shadow-sm">
+    <div class="card-body p-4">
+      @if(cartService.getCartItem().length==0){
+      <div class="col-12 text-center">
+        <h4>Your Cart is Empty</h4>
+        <a [routerLink]="['/']" class="text-primary">Continue Shopping</a>
+      </div>
+      }
+      @for(item of cartService.getCartItem();track item.id){
+      <div class="row align-items-center mb-3 cart-item">
+        <div class="col-1 d-flex align-items-center justify-content-center">
+            <input type="checkbox" class="form-check-input custom-checkbox"
+            [checked]="item.is_selected"
+            (change)="cartService.selectCartItem(item)"
+            >
+        </div>
+        <div class="col-md-2">
+          <img [src]="item.image" alt="Product 1" class="img-fluid rounded">
+        </div>
+        <div class="col-2">
+          <h6>{{item.title}}</h6>
+          <small class="text-muted">{{item.category}}</small>
+        </div>
+        <div class="col-2">
+          <span>{{item.price | currency}}</span>
+        </div>
+        <div class="col-2">
+          <input type="button" value="-" class="btn btn-sm btn-outline-danger" (click)="cartService.decreaseQty(item)">
+          <strong class="btn btn-sm" style="font-size:20px;">{{item.qty}}</strong>
+          <input type="button" value="+" class="btn btn-sm btn-outline-primary" (click)="cartService.increaseQty(item)">
+        </div>
+        <div class="col-2">
+          <strong>{{item.price * item.qty | currency}}</strong>
+        </div>
+        <div class="col-1 text-right">
+          <span class="remove-btn" (click)="cartService.removeCartItem(item)">Remove</span>
+        </div>
+      </div>
+      }
+
+    </div>
+    @if(cartService.getCartItem().length>0){
+    <div class="row align-items-center mt-4">
+      <div class="col-md-6 text-end offset-md-6">
+        <p class="total">Total:{{cartService.getCartTotal()|currency}}</p>
+        <button class="btn checkout-btn"
+        [routerLink]="['/checkout']"
+        >Checkout</button>
+      </div>
+    </div>
+    }
+  </div>
+</div>

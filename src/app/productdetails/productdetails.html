@@ -1,0 +1,21 @@
+<div class="container">
+    <div class="card product-card flex-row">
+        <div class="col-md-6">
+            <img src="{{product.image}}" 
+            class="img-fluid product-image" alt="{{product.title}}">
+        </div>
+        <div class="col-md-6">
+            <div class="card-body">
+                <h5 class="card-title">{{product.title}}</h5>
+                <p class="card-text text-muted">Category: {{product.category}}</p>
+                <p class="card-text mt-4">
+                    {{product.description}}
+                </p>
+                <p class="product-price mt-4">{{product.price | currency}}</p>
+                <button class="btn btn-primary btn-lg mt-3"
+                 (click)="addToCart(product )"
+                >Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>

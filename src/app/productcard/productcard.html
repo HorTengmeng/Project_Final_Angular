@@ -1,0 +1,37 @@
+<div class="card product-card position-sticky">
+    <div class="product-image-container">
+        <img [src]="product.image" class="card-img-top product-image" alt="Regular T-Shirt">
+        <div class="discount-badge">-19.09%</div>
+    </div>
+    <div class="card-body">
+        <div class="price-info">
+            <span class="current-price">{{product.price | currency}}</span>
+        </div>
+        <div class="price-info">
+            <span class="current-price text-primary">{{product.price | tokhr:4100:'up' }}</span>
+            <span class="current-price text-primary">{{product.price | tokhr:4100:'down'}}</span>
+        </div>
+        <h5 class="card-title product-name product-title">{{product.title}}</h5>
+        <div class="product-options">
+            <div class="color-swatch grey"></div>
+            <div class="color-swatch dark-grey"></div>
+        </div>
+        <div 
+        style="font-size: 1rem; cursor: pointer;"
+        [routerLink]="['/productdetails']"
+        [queryParams]="{product_id:product.id}"
+        class="product-description">
+            {{product.description}}
+        </div>
+    </div>
+    <div class="card-footer d-flex justify-content-end align-items-center">
+        <button class="btn btn-link like-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                <path d="m8 2.748-.717-.737C5.6..." />
+            </svg>
+        </button>
+        <button class="btn btn-primary add-to-cart-button"
+        (click)="addToCart(product )"
+        >Add to Cart</button>
+    </div>
+</div>

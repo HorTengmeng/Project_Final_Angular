@@ -1,0 +1,110 @@
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <h3 class="fw-semibold mb-3">Checkout</h3>
+      <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()" class="needs-validation" novalidate>
+        <div class="card shadow-sm border-0 rounded-3 mb-3">
+          <div class="card-body p-3 p-md-4">
+            <h5 class="card-title mb-3">Customer</h5>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Full name<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="fullName" placeholder="e.g. Name" />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Email<span class="text-danger">*</span></label>
+                <input type="email" class="form-control" formControlName="email" placeholder="you@example.com" />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Phone<span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" formControlName="phone" placeholder="012 345 678" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm border-0 rounded-3 mb-3">
+          <div class="card-body p-3 p-md-4">
+            <h5 class="card-title mb-3">Shipping</h5>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Address<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="address" placeholder="Street, building, apartment" />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">City<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="city" placeholder="Phnom Penh" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm border-0 rounded-3 mb-3">
+          <div class="card-body p-3 p-md-4">
+            <h5 class="card-title mb-3">Payment</h5>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="payCOD" value="COD" formControlName="payment" />
+                <label class="form-check-label" for="payCOD">Cash on Delivery</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="payCard" value="CARD" formControlName="payment" />
+                <label class="form-check-label" for="payCard">Card</label>
+              </div>
+            </div>
+            @if (checkoutForm.get('payment')?.value === 'CARD') {
+              <div class="row g-3 mt-1">
+                <div class="col-12">
+                  <label class="form-label">Card number</label>
+                  <input class="form-control" placeholder="xxxx xxxx xxxx xxxx" formControlName="cardNumber" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Expiry</label>
+                  <input class="form-control" placeholder="MM/YY" formControlName="cardExp" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">CVC</label>
+                  <input class="form-control" placeholder="***" formControlName="cardCvc" />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-dark px-4 py-2" type="submit" [disabled]="!checkoutForm.valid || cartItems().length === 0">
+            Place order
+          </button>
+          <a routerLink="/cart" class="text-decoration-none">Back to cart</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Order summary -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-3 p-md-4">
+          <h5 class="card-title mb-3">Order summary</h5>
+          <ul class="list-group list-group-flush">
+            @for (item of cartItems(); track item.id) {
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                  <img [src]="item.image" [alt]="item.title" class="rounded" style="width: 56px; height: 56px; object-fit: cover;" />
+                  <div>
+                    <div class="fw-medium">{{ item.title }}</div>
+                    <small class="text-muted">Qty: {{ item.qty }}</small>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <div>{{ item.price * item.qty | currency }}</div>
+                </div>
+              </li>
+            }
+          </ul>
+          <div class="border-top mt-3 pt-3 d-flex justify-content-between">
+            <span class="fw-semibold">Total</span>
+            <span class="fw-semibold">{{ cartTotal() | currency }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
